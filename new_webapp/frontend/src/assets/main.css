@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+
+:root {
+  --cnhq-sidebar-width: 268px;
+  --cnhq-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cnhq-font-size: 13px;
+  --cnhq-line-height: 1.45;
+}
+
+html,
+body {
+  font-family: var(--cnhq-font-family);
+  font-size: var(--cnhq-font-size);
+  line-height: var(--cnhq-line-height);
+  font-weight: 400;
+  color: #1e293b;
+}
+
+/* Đồng nhất font chữ & kích thước chữ (13px) trên toàn bộ giao diện (trừ icon primeicons) */
+body,
+main,
+aside,
+header,
+.p-component,
+.p-inputtext,
+.p-textarea,
+.p-select-label,
+.p-multiselect-label,
+.p-button-label,
+.p-tab,
+.p-tag,
+.p-tag-label,
+.p-message-text,
+.p-datatable,
+.p-dialog-content,
+label,
+p,
+a,
+li,
+td,
+small,
+strong {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: var(--cnhq-font-size) !important;
+  font-weight: 400 !important;
+}
+
+/* Giữ nguyên font-family monospace chỉ cho vùng code/textarea CSV nếu cần, vẫn đồng nhất 13px & không in đậm */
+code,
+pre,
+.font-mono {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: var(--cnhq-font-size) !important;
+  font-weight: 400 !important;
+}
+
+/* CHỈ tiêu đề (header trang, header card, header dialog, header mục, header cột bảng) mới in đậm */
+h1,
+h2 {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.35;
+}
+
+h3,
+h4,
+.p-dialog-title,
+.p-card-title,
+.p-card-title * {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-thead > tr > th *,
+.p-datatable-column-title {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: var(--cnhq-font-size) !important;
+  font-weight: 600 !important;
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  white-space: nowrap;
+}
+
+/* Nội dung thân bảng & các thẻ dữ liệu: đồng nhất 13px, KHÔNG in đậm */
+.p-datatable .p-datatable-tbody > tr > td,
+.p-datatable .p-datatable-tbody > tr > td *:not(.pi) {
+  font-family: var(--cnhq-font-family) !important;
+  font-size: var(--cnhq-font-size) !important;
+  font-weight: 400 !important;
+}
+
+/* Không để các tiện ích font-bold / font-semibold của Tailwind làm in đậm nội dung ngoài header */
+main .font-bold:not(h1):not(h2):not(h3):not(h4):not(th),
+main .font-semibold:not(h1):not(h2):not(h3):not(h4):not(th),
+main .font-medium:not(h1):not(h2):not(h3):not(h4):not(th),
+aside .font-bold:not(h1):not(h2):not(h3):not(h4),
+aside .font-semibold:not(h1):not(h2):not(h3):not(h4),
+aside .font-medium:not(h1):not(h2):not(h3):not(h4) {
+  font-weight: 400 !important;
+}
+
+/* Giữ kích thước PrimeIcons rõ nét */
+.pi {
+  font-family: "primeicons" !important;
+  font-size: 13px;
+}
+
+label {
+  color: #475569;
+}
+
+.cnhq-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cnhq-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}

@@ -1,0 +1,153 @@
+DELIMITER $$
+CREATE DEFINER=`pkd_user`@`%` PROCEDURE `sp_LuuTiepNhanCNHQ`(
+    IN p_is_them_moi BOOLEAN,                   -- True: cấp số mới; False: dùng p_so_ho_so_cu
+    IN p_ma_mien VARCHAR(10),                   -- 'MB', 'MT', 'MN'
+    IN p_so_ho_so_cu VARCHAR(50),               -- Dùng khi p_is_them_moi = FALSE
+    IN p_last_stt INT,                          -- GridView3.RowCount
+    IN p_ngay_tiep_nhan DATE,
+    IN p_nguoi_tiep_nhan VARCHAR(100),
+    IN p_don_vi_de_nghi_cnhq_vn VARCHAR(500),
+    IN p_don_vi_de_nghi_cnhq_en VARCHAR(500),
+    IN p_ma_so_dn VARCHAR(50),
+    IN p_dia_chi_dkkd VARCHAR(500),
+    IN p_email_nhan_hoa_don VARCHAR(255),
+    IN p_ten_don_vi_bao_phi VARCHAR(500),
+    IN p_ma_so_dn_bao_phi VARCHAR(50),
+    IN p_dia_chi_dkkd_dvbp VARCHAR(500),
+    IN p_email_dvbp VARCHAR(255),
+    IN p_nguoi_lien_he VARCHAR(255),
+    IN p_so_dien_thoai VARCHAR(50),
+    IN p_email_nlh VARCHAR(255),
+    IN p_cccd VARCHAR(50),
+    IN p_tra_kq_tai VARCHAR(255),
+    IN p_hinh_thuc_tra VARCHAR(255),
+    IN p_ten_san_pham_vn VARCHAR(500),
+    IN p_ten_san_pham_en VARCHAR(500),
+    IN p_ds_ky_hieu TEXT,                       -- Chuỗi các ký hiệu cách nhau bởi dấu ';'
+    IN p_thong_tin_bo_sung TEXT,
+    IN p_quy_chuan_ky_thuat VARCHAR(500),
+    IN p_phuong_thuc_chung_nhan VARCHAR(100),
+    IN p_so_gcn_iso_pt1 VARCHAR(255),
+    IN p_nguon_goc VARCHAR(255),
+    IN p_hinhthuc VARCHAR(255),
+    IN p_so_luong_lo_hang VARCHAR(100),
+    IN p_so_dk_ktcl VARCHAR(255),
+    IN p_so_tkhq VARCHAR(255),
+    IN p_ngay_tkhq DATE,
+    IN p_ngay_dk_ktcl DATE,
+    IN p_ma_nhom_sp_ppp VARCHAR(100),
+    IN p_ma_nguon_goc_tl VARCHAR(100),
+    IN p_loaihinh_dn_cnhq VARCHAR(100),
+    IN p_dia_chi_danh_gia VARCHAR(500),
+    IN p_ma_i VARCHAR(100),
+    IN p_hinh_thuc_nop_hs VARCHAR(100),
+    IN p_loaihinh_cnhq VARCHAR(100),
+    OUT p_so_ho_so_ket_qua VARCHAR(50)          -- Trả về số hồ sơ chính thức
+)
+BEGIN
+    DECLARE v_nam INT;
+    DECLARE v_so_moi INT;
+    DECLARE v_so_ho_so VARCHAR(50);
+    DECLARE v_so_tbg VARCHAR(50);
+    DECLARE v_qrcode VARCHAR(64);
+    
+    -- Biến dùng để tách chuỗi ký hiệu bằng dấu ';'
+    DECLARE v_chuoi_con TEXT;
+    DECLARE v_ky_hieu VARCHAR(255);
+    DECLARE v_pos INT;
+    DECLARE v_stt INT DEFAULT 0;
+
+    -- Bắt mọi lỗi SQL -> Rollback toàn bộ (kể cả bộ đếm số)
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    SET v_nam = YEAR(CURDATE());
+
+    START TRANSACTION;
+
+    -- 1. Xử lý cấp số hồ sơ
+    IF p_is_them_moi = TRUE THEN
+        INSERT IGNORE INTO tb_bo_dem_so (nam, so_hien_tai) VALUES (v_nam, 0);
+
+        SELECT so_hien_tai INTO v_so_moi
+        FROM tb_bo_dem_so
+        WHERE nam = v_nam
+        FOR UPDATE;
+
+        SET v_so_moi = v_so_moi + 1;
+
+        UPDATE tb_bo_dem_so
+        SET so_hien_tai = v_so_moi
+        WHERE nam = v_nam;
+
+        SET v_so_ho_so = CONCAT(
+            IF(v_so_moi < 10000, LPAD(v_so_moi, 4, '0'), v_so_moi),
+            '/', v_nam, '/', p_ma_mien
+        );
+    ELSE
+        SET v_so_ho_so = TRIM(p_so_ho_so_cu);
+    END IF;
+
+    -- 2. Tạo so_tbg và qrcode từ số hồ sơ vừa có
+    SET v_so_tbg = REPLACE(v_so_ho_so, CONCAT(v_nam, '/'), CONCAT(v_nam, '/BG-'));
+    SET v_qrcode = MD5(CONCAT(v_so_ho_so, p_nguoi_tiep_nhan));
+
+    -- 3. Vòng lặp tách chuỗi p_ds_ky_hieu theo dấu ';' và Insert từng dòng
+    SET v_chuoi_con = TRIM(p_ds_ky_hieu);
+    SET v_stt = p_last_stt;
+
+    WHILE LENGTH(v_chuoi_con) > 0 DO
+        SET v_pos = LOCATE(';', v_chuoi_con);
+        IF v_pos > 0 THEN
+            SET v_ky_hieu = TRIM(LEFT(v_chuoi_con, v_pos - 1));
+            SET v_chuoi_con = TRIM(SUBSTRING(v_chuoi_con, v_pos + 1));
+        ELSE
+            SET v_ky_hieu = TRIM(v_chuoi_con);
+            SET v_chuoi_con = '';
+        END IF;
+
+        IF LENGTH(v_ky_hieu) > 0 THEN
+            SET v_stt = v_stt + 1;
+
+            INSERT INTO tblcnhq(
+                so_ho_so, so_tbg, ngay_tiep_nhan, nguoi_tiep_nhan,
+                don_vi_de_nghi_cnhq_vn, don_vi_de_nghi_cnhq_en, ma_so_dn, dia_chi_dang_ky_kinh_doanh, email_nhan_hoa_don,
+                ten_don_vi_bao_phi, ma_so_dn_bao_phi, dia_chi_dkkd_don_vi_bao_phi, email_dvbp,
+                nguoi_lien_he, so_dien_thoai, email_nlh, cccd, tra_kq_tai, hinh_thuc_tra,
+                ten_san_pham_vn, ten_san_pham_en, ky_hieu, thong_tin_bo_sung, quy_chuan_ky_thuat, phuong_thuc_chung_nhan,
+                so_gcn_iso_pt1, nguon_goc_nhap_khau_sxtn, trang_thai, hinhthuc, qrcode,
+                so_luong_sp_cua_lo_hang_pt7, so_dang_ky_ktcl_pt7, so_to_khai_hai_quan_pt7,
+                ngay_to_khai_hai_quan_pt7, ngay_xac_nhan_dang_ky_ktcl_pt7,
+                ma_nhom_san_pham_ppp, ma_nguon_goc_tl, loaihinh_dn_cnhq, dia_chi_danh_gia,
+                ma_i, hinh_thuc_nop_hs, stt, loaihinh_cnhq
+            ) VALUES (
+                v_so_ho_so, v_so_tbg, p_ngay_tiep_nhan, p_nguoi_tiep_nhan,
+                p_don_vi_de_nghi_cnhq_vn, p_don_vi_de_nghi_cnhq_en, p_ma_so_dn, p_dia_chi_dkkd, p_email_nhan_hoa_don,
+                p_ten_don_vi_bao_phi, p_ma_so_dn_bao_phi, p_dia_chi_dkkd_dvbp, p_email_dvbp,
+                p_nguoi_lien_he, p_so_dien_thoai, p_email_nlh, p_cccd, p_tra_kq_tai, p_hinh_thuc_tra,
+                p_ten_san_pham_vn, p_ten_san_pham_en, v_ky_hieu, p_thong_tin_bo_sung, p_quy_chuan_ky_thuat, p_phuong_thuc_chung_nhan,
+                p_so_gcn_iso_pt1, p_nguon_goc, 'Đăng ký mới', p_hinhthuc, v_qrcode,
+                p_so_luong_lo_hang, p_so_dk_ktcl, p_so_tkhq,
+                p_ngay_tkhq, p_ngay_dk_ktcl,
+                p_ma_nhom_sp_ppp, p_ma_nguon_goc_tl, p_loaihinh_dn_cnhq, p_dia_chi_danh_gia,
+                p_ma_i, p_hinh_thuc_nop_hs, v_stt, p_loaihinh_cnhq
+            );
+
+            INSERT INTO tblykienxl(idtn, so_ho_so, y_kien, nguoi_y_kien)
+            VALUES (LAST_INSERT_ID(), v_so_ho_so, 'Tiếp nhận hồ sơ', p_nguoi_tiep_nhan);
+        END IF;
+    END WHILE;
+
+    -- 4. Cập nhật QCVN cho bảng tên sản phẩm (chỉ cần chạy 1 lần ngoài vòng lặp)
+    UPDATE tbltensp
+    SET qcvn = p_quy_chuan_ky_thuat
+    WHERE ten_san_pham_vn = p_ten_san_pham_vn;
+
+    -- 5. Trả số hồ sơ về VB.NET và Commit
+    SET p_so_ho_so_ket_qua = v_so_ho_so;
+    COMMIT;
+END$$
+DELIMITER ;

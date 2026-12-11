@@ -1,0 +1,25 @@
+# Đặt tại: public_html/.htaccess (thư mục gốc deploy Frontend Vue 3 dist/)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Không rewrite các yêu cầu đi vào Backend PHP API
+    RewriteRule ^api(/|$) - [L]
+
+    # Nếu là file hoặc thư mục thực (JS/CSS/Image/Font) thì phục vụ trực tiếp
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Mọi route khác của Vue Router (History mode) đều trỏ về index.html
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+# Bảo vệ cơ bản cho Shared Hosting
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

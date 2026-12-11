@@ -1,0 +1,16 @@
+# Đặt tại: public_html/api/.htaccess (tương ứng backend/public/)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chuyển mọi yêu cầu /api/v1/* không trỏ tới file/thư mục thực về index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Chặn truy cập trực tiếp các file ẩn hoặc file config
+<FilesMatch "(^\.|\.sql$|\.log$|\.md$|\.env$)">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,817 @@
+﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{477D3604-54EE-47FA-81BF-A79893E42CD8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ChungNhanTools</RootNamespace>
+    <AssemblyName>ChungNhanTools</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <StartupObject>iTQC.Program</StartupObject>
+    <FileAlignment>512</FileAlignment>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup>
+    <MyType>WindowsForms</MyType>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>ChungNhanTools.My.MyApplication</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>tqc3.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v21.2" />
+    <Reference Include="DevExpress.Data.Desktop.v21.2" />
+    <Reference Include="DevExpress.Images.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Office.v21.2.Core, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Pdf.v21.2.Core, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Printing.v21.2.Core, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v21.2.Core, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Utils.v21.2" />
+    <Reference Include="DevExpress.XtraBars.v21.2" />
+    <Reference Include="DevExpress.XtraEditors.v21.2" />
+    <Reference Include="DevExpress.XtraGrid.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\DevExpress 21.2\Components\Bin\Framework\DevExpress.XtraGrid.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraLayout.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPdfViewer.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraRichEdit.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v21.2, Version=21.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="GemBox.Document, Version=35.0.0.1238, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\GemBox.Document.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Pdf, Version=2025.3.107.0, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\GemBox.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Spreadsheet, Version=47.0.0.1230, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d33d3e53aa5f8c92, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySqlConnector.2.4.0\lib\net462\MySqlConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.6.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.6.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="SevenZipSharp, Version=0.64.3890.29348, Culture=neutral, PublicKeyToken=20de82c62b055c88, processorArchitecture=MSIL">
+      <HintPath>..\packages\SevenZipSharp.0.64\lib\SevenZipSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="frmAddKqdk.designer.vb">
+      <DependentUpon>frmAddKqdk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddKqdk.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddChungChi.designer.vb">
+      <DependentUpon>frmAddChungChi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddChungChi.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApiHelper.vb" />
+    <Compile Include="dbMySql.vb" />
+    <Compile Include="frmAddTenSanPham.designer.vb">
+      <DependentUpon>frmAddTenSanPham.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddTenSanPham.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddDoanhNghiep.designer.vb">
+      <DependentUpon>frmAddDoanhNghiep.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddDoanhNghiep.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddTkhq.Designer.vb">
+      <DependentUpon>frmAddTkhq.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddTkhq.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCanbo.Designer.vb">
+      <DependentUpon>frmCanbo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCanbo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChuyenPDNB.designer.vb">
+      <DependentUpon>frmChuyenPDNB.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChuyenPDNB.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChuyenTDTT.designer.vb">
+      <DependentUpon>frmChuyenTDTT.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChuyenTDTT.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCode.Designer.vb">
+      <DependentUpon>FrmCode.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCode.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCombo.Designer.vb">
+      <DependentUpon>frmCombo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCombo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCopySp.Designer.vb">
+      <DependentUpon>frmCopySp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCopySp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDXPD.Designer.vb">
+      <DependentUpon>frmDXPD.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDXPD.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGhepCutPdf.Designer.vb">
+      <DependentUpon>frmGhepCutPdf.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmGhepCutPdf.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGiaHanXL.Designer.vb">
+      <DependentUpon>frmGiaHanXL.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmGiaHanXL.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLaymau.Designer.vb">
+      <DependentUpon>frmLaymau.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLaymau.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLeTet.designer.vb">
+      <DependentUpon>frmLeTet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLeTet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLuanChuyen.Designer.vb">
+      <DependentUpon>frmLuanChuyen.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLuanChuyen.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLuanChuyenHs.designer.vb">
+      <DependentUpon>frmLuanChuyenHs.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLuanChuyenHs.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPdfViewer.designer.vb">
+      <DependentUpon>frmPdfViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPdfViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPdg.Designer.vb">
+      <DependentUpon>frmPdg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPdg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPhanQuyenGv.Designer.vb">
+      <DependentUpon>frmPhanQuyenGv.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPhanQuyenGv.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPheDuyet.designer.vb">
+      <DependentUpon>frmPheDuyet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPheDuyet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReportHsChuaCapGcn.Designer.vb">
+      <DependentUpon>FrmReportHsChuaCapGcn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReportHsChuaCapGcn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTenSpMoi.designer.vb">
+      <DependentUpon>frmTenSpMoi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTenSpMoi.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChuyenTDNB.Designer.vb">
+      <DependentUpon>frmChuyenTDNB.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChuyenTDNB.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCauHinh.Designer.vb">
+      <DependentUpon>frmCauHinh.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCauHinh.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChangeAdmin.Designer.vb">
+      <DependentUpon>frmChangeAdmin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChangeAdmin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChangePass.Designer.vb">
+      <DependentUpon>frmChangePass.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChangePass.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDn1.Designer.vb">
+      <DependentUpon>frmDn1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDn1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDn2.Designer.vb">
+      <DependentUpon>frmDn2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDn2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDoanDg.designer.vb">
+      <DependentUpon>frmDoanDg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDoanDg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEmail.Designer.vb">
+      <DependentUpon>frmEmail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEmail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmExport.designer.vb">
+      <DependentUpon>frmExport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmExport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmExportGcn.Designer.vb">
+      <DependentUpon>frmExportGcn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmExportGcn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmExportToPcn.Designer.vb">
+      <DependentUpon>frmExportToPcn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmExportToPcn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGiaoXuLy.designer.vb">
+      <DependentUpon>frmGiaoXuLy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmGiaoXuLy.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDn.designer.vb">
+      <DependentUpon>frmDn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDvdk.designer.vb">
+      <DependentUpon>frmDvdk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDvdk.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChuyen.designer.vb">
+      <DependentUpon>frmChuyen.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChuyen.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChungChi.designer.vb">
+      <DependentUpon>frmChungChi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChungChi.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHangSanXuat.Designer.vb">
+      <DependentUpon>frmHangSanXuat.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmHangSanXuat.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNLH.Designer.vb">
+      <DependentUpon>frmNLH.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNLH.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHoaDon.Designer.vb">
+      <DependentUpon>frmHoaDon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmHoaDon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport.Designer.vb">
+      <DependentUpon>frmReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSerialGcn.designer.vb">
+      <DependentUpon>frmSerialGcn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSerialGcn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQcvn1.designer.vb">
+      <DependentUpon>frmQcvn1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmQcvn1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBaoPhi.designer.vb">
+      <DependentUpon>frmBaoPhi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmBaoPhi.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTenSanPham.Designer.vb">
+      <DependentUpon>frmTenSanPham.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTenSanPham.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLog.designer.vb">
+      <DependentUpon>frmLog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogin.Designer.vb">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Designer.vb">
+      <DependentUpon>frmMain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTbp.designer.vb">
+      <DependentUpon>frmTbp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTbp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBaogia.designer.vb">
+      <DependentUpon>frmBaogia.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmBaogia.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmThongBao.Designer.vb">
+      <DependentUpon>frmThongBao.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmThongBao.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTiepNhan.designer.vb">
+      <DependentUpon>frmTiepNhan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTiepNhan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTiepNhanEdit1.designer.vb">
+      <DependentUpon>frmTiepNhanEdit1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTiepNhanEdit1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTiepNhan_Phieu.Designer.vb">
+      <DependentUpon>frmTiepNhan_Phieu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTiepNhan_Phieu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTraCuuHs.Designer.vb">
+      <DependentUpon>frmTraCuuHs.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTraCuuHs.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTTBS.Designer.vb">
+      <DependentUpon>frmTTBS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTTBS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmViewDocx.Designer.vb">
+      <DependentUpon>frmViewDocx.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmViewDocx.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmXuLyHs.Designer.vb">
+      <DependentUpon>frmXuLyHs.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmXuLyHs.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmYKien1.Designer.vb">
+      <DependentUpon>frmYKien1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmYKien1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmYKien2.designer.vb">
+      <DependentUpon>frmYKien2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmYKien2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GcnApiHelper.vb" />
+    <Compile Include="MaterialButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ModBaoPhi.vb" />
+    <Compile Include="ModCheckNgayThang.vb" />
+    <Compile Include="modCulture.vb" />
+    <Compile Include="modDateFormat.vb" />
+    <Compile Include="modDeadLine.vb" />
+    <Compile Include="modDevexpress.vb" />
+    <Compile Include="modDrawLogo.vb" />
+    <Compile Include="modeCheckUpdate.vb" />
+    <Compile Include="modExample.vb" />
+    <Compile Include="modGembox.vb" />
+    <Compile Include="modGemboxDoc.vb" />
+    <Compile Include="modGemboxExcel.vb" />
+    <Compile Include="ModGetPublicIP.vb" />
+    <Compile Include="modNumber2Text.vb" />
+    <Compile Include="modPublic.vb" />
+    <Compile Include="modQRCode.vb" />
+    <Compile Include="modQRCoder.vb" />
+    <Compile Include="modSendMail.vb" />
+    <Compile Include="modSql.vb" />
+    <Compile Include="modSqlScripts.vb" />
+    <Compile Include="modZip.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="frmBaoPhi_Add.Designer.vb">
+      <DependentUpon>frmBaoPhi_Add.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmBaoPhi_Add.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <EmbeddedResource Include="frmAddKqdk.resx">
+      <DependentUpon>frmAddKqdk.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddChungChi.resx">
+      <DependentUpon>frmAddChungChi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddTenSanPham.resx">
+      <DependentUpon>frmAddTenSanPham.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddDoanhNghiep.resx">
+      <DependentUpon>frmAddDoanhNghiep.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddTkhq.resx">
+      <DependentUpon>frmAddTkhq.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCanbo.resx">
+      <DependentUpon>frmCanbo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChuyenPDNB.resx">
+      <DependentUpon>frmChuyenPDNB.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChuyenTDTT.resx">
+      <DependentUpon>frmChuyenTDTT.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCode.resx">
+      <DependentUpon>FrmCode.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCombo.resx">
+      <DependentUpon>frmCombo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCopySp.resx">
+      <DependentUpon>frmCopySp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDXPD.resx">
+      <DependentUpon>frmDXPD.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGhepCutPdf.resx">
+      <DependentUpon>frmGhepCutPdf.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGiaHanXL.resx">
+      <DependentUpon>frmGiaHanXL.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLaymau.resx">
+      <DependentUpon>frmLaymau.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLeTet.resx">
+      <DependentUpon>frmLeTet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLuanChuyen.resx">
+      <DependentUpon>frmLuanChuyen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLuanChuyenHs.resx">
+      <DependentUpon>frmLuanChuyenHs.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPdfViewer.resx">
+      <DependentUpon>frmPdfViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPdg.resx">
+      <DependentUpon>frmPdg.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPhanQuyenGv.resx">
+      <DependentUpon>frmPhanQuyenGv.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPheDuyet.resx">
+      <DependentUpon>frmPheDuyet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReportHsChuaCapGcn.resx">
+      <DependentUpon>FrmReportHsChuaCapGcn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTenSpMoi.resx">
+      <DependentUpon>frmTenSpMoi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChuyenTDNB.resx">
+      <DependentUpon>frmChuyenTDNB.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCauHinh.resx">
+      <DependentUpon>frmCauHinh.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChangeAdmin.resx">
+      <DependentUpon>frmChangeAdmin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChangePass.resx">
+      <DependentUpon>frmChangePass.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDn1.resx">
+      <DependentUpon>frmDn1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDn2.resx">
+      <DependentUpon>frmDn2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDoanDg.resx">
+      <DependentUpon>frmDoanDg.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEmail.resx">
+      <DependentUpon>frmEmail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmExport.resx">
+      <DependentUpon>frmExport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmExportGcn.resx">
+      <DependentUpon>frmExportGcn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmExportToPcn.resx">
+      <DependentUpon>frmExportToPcn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGiaoXuLy.resx">
+      <DependentUpon>frmGiaoXuLy.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDn.resx">
+      <DependentUpon>frmDn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDvdk.resx">
+      <DependentUpon>frmDvdk.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChuyen.resx">
+      <DependentUpon>frmChuyen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChungChi.resx">
+      <DependentUpon>frmChungChi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHangSanXuat.resx">
+      <DependentUpon>frmHangSanXuat.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNLH.resx">
+      <DependentUpon>frmNLH.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHoaDon.resx">
+      <DependentUpon>frmHoaDon.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport.resx">
+      <DependentUpon>frmReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSerialGcn.resx">
+      <DependentUpon>frmSerialGcn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmQcvn1.resx">
+      <DependentUpon>frmQcvn1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmBaoPhi.resx">
+      <DependentUpon>frmBaoPhi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTenSanPham.resx">
+      <DependentUpon>frmTenSanPham.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLog.resx">
+      <DependentUpon>frmLog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTbp.resx">
+      <DependentUpon>frmTbp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmBaogia.resx">
+      <DependentUpon>frmBaogia.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmThongBao.resx">
+      <DependentUpon>frmThongBao.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTiepNhan.resx">
+      <DependentUpon>frmTiepNhan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTiepNhanEdit1.resx">
+      <DependentUpon>frmTiepNhanEdit1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTiepNhan_Phieu.resx">
+      <DependentUpon>frmTiepNhan_Phieu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTraCuuHs.resx">
+      <DependentUpon>frmTraCuuHs.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTTBS.resx">
+      <DependentUpon>frmTTBS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmViewDocx.resx">
+      <DependentUpon>frmViewDocx.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmXuLyHs.resx">
+      <DependentUpon>frmXuLyHs.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmYKien1.resx">
+      <DependentUpon>frmYKien1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmYKien2.resx">
+      <DependentUpon>frmYKien2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="frmBaoPhi_Add.resx">
+      <DependentUpon>frmBaoPhi_Add.vb</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-copy-48.png" />
+    <Content Include="tqc3.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

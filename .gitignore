@@ -1,0 +1,31 @@
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/
+~$*
+
+# Bí mật & cấu hình môi trường (TUYỆT ĐỐI KHÔNG ĐẨY LÊN GITHUB)
+new_webapp/backend/config/config.local.php
+.env
+.env.*
+*.local.php
+
+# Frontend build & dependencies
+new_webapp/frontend/node_modules/
+new_webapp/frontend/dist/
+
+# Gói đóng gói shared hosting (tạo lại bằng ./new_webapp/build_shared_hosting.sh)
+new_webapp/dist_deploy/
+
+# Dữ liệu runtime & log (không đưa log/ảnh/tệp upload người dùng lên Git)
+new_webapp/backend/storage/logs/
+new_webapp/backend/storage/online_attachments/
+new_webapp/backend/storage/feedback_screenshots/
+*.log
+
+# Build artifacts của VB.NET cũ
+old_vbnet/.vs/
+old_vbnet/**/bin/
+old_vbnet/**/obj/
+old_vbnet/**/*.user
+old_vbnet/**/*.suo
